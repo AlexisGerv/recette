@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:NODE_OPTIONS='--use-system-ca'; npm run build --prefix e:\\\\Code\\\\recettes-familiales\\\\client 2>&1 | Select-Object -Last 12)",
+      "PowerShell(Start-Sleep 2; $home_ = Invoke-WebRequest http://localhost:3001/ -UseBasicParsing; \"racine: $\\($home_.StatusCode\\) $\\(if \\($home_.Content -match 'Recettes familiales'\\) {'\\(index.html OK\\)'}\\)\"; $deep = Invoke-WebRequest http://localhost:3001/recette/1 -UseBasicParsing; \"route profonde: $\\($deep.StatusCode\\) $\\(if \\($deep.Content -match '<div id=\\\\\"root\\\\\">'\\) {'\\(fallback React Router OK\\)'}\\)\"; $api = Invoke-RestMethod http://localhost:3001/api/recipes; \"api: $\\($api.Count\\) recettes\")",
+      "PowerShell(try { \\(Invoke-WebRequest http://localhost:3001/ -UseBasicParsing -TimeoutSec 5\\).StatusCode } catch { \"serveur injoignable: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(Start-Process node -ArgumentList 'src/index.js' -WorkingDirectory 'e:\\\\Code\\\\recettes-familiales\\\\server' -WindowStyle Hidden -RedirectStandardOutput 'e:\\\\Code\\\\recettes-familiales\\\\server\\\\server.log' -RedirectStandardError 'e:\\\\Code\\\\recettes-familiales\\\\server\\\\server-error.log'; Start-Sleep 2; \\(Invoke-WebRequest http://localhost:3001/ -UseBasicParsing\\).StatusCode; \\(Invoke-RestMethod http://localhost:3001/api/recipes\\).Count)",
+      "PowerShell($env:NODE_OPTIONS='--use-system-ca'; npm run build --prefix e:\\\\Code\\\\recettes-familiales\\\\client 2>&1 | Select-Object -Last 5)"
+    ]
+  }
+}

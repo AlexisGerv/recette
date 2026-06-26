@@ -1,0 +1,19 @@
+/* Classes du thème Lexical (voir lexicalUtils.js) */
+.lexical-bold {
+  font-weight: bold;
+}
+.lexical-italic {
+  font-style: italic;
+}
+.lexical-underline {
+  text-decoration: underline;
+}
+.lexical-paragraph {
+  margin: 0 0 0.4em 0;
+}
+.lexical-paragraph:last-child {
+  margin-bottom: 0;
+}
+.lexical-readonly {
+  outline: none;
+}

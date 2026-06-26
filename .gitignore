@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Base SQLite (données locales, ne pas versionner)
+*.db
+*.db-shm
+*.db-wal
+
+.env
+*.log
